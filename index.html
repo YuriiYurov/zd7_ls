@@ -4,64 +4,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My new color CV</title>
+    <title>My first form</title>
     <!-- <link rel="stylesheet" href="red.css"> -->
     <link id="theme" rel="stylesheet" href="red.css">
-    <!-- <script>
-        // setInterval(() => { theme.href = theme.href.includes("red.css") ? "green.css" : "red.css"; }, 3000);
-    </script> -->
-    <script src="script.js"> </script>
+    <!-- <script src="script.js"> </script> -->
 </head>
 
 <body>
-    <button onclick="toggleTheme()">Zmienić stronę</button>
     <header>
-        <h1>Yurii Yurov. CV</h1>
+        <h1>Submit form</h1>
     </header>
     <main>
-        <div>
-            <img src="myphoto.jpg" alt="My cool photo">
-        </div>
-        <h2>O mnie:</h2>
-        <p>Urodziłem się na Ukrainie. Mieszkam i studjuję w Polsce</p>
-        <h2>Umiejętności</h2>
-        <details>
-            <summary>Ukryć</summary>
-            <ul>Gram w piłkę nożną</ul>
-            <ul>jeżdżę samochodem</ul>
-            <ul>Gram w gry computerowe</ul>
-            <ul>Chodzę na ryby</ul>
-            <ul>Uczę się różnych języków</ul>
-        </details>
-        <h2>Doświadczenie</h2>
-        <section>
-            <article>
-                <p>Wcieśniej studjowałem na Ukrainie. Umiem jezdzić samochodem. Od dziecka gram w piłkę nożną</p>
-            </article>
-            <article>
-                <p>Wcieśniej pracowałem z HTML i Java. Znam troche język angielskim</p>
-            </article>
-        </section>
-        <h2>Edukacja</h2>
-        <p>Skończyłem Szkołę/liceum w Mikołajowie</p>
-        <h2>Projekty</h2>
-        <details>
-            <summary>Ukryć</summary>
-            <ul>Kalkulator w języku C#</ul>
-            <ul>Wykresy funkcji w języku C#</ul>
-            <ul>Bankomat w języku C#</ul>
-        </details>
-        <h2>Moje kontakty</h2>
-        <a href="mailto:nedolekiy021@gmail.com">Napisz do mnie</a>
-        <br>
-        <a href="tel:+48694642972">+48(694) 642-972</a>
-        <p>Jaktorów. Mazowieckie Wojewódstwo</p>
+        <form id="myForm">
+            <input type="text" id="name" placeholder="Imie">
+            <div class="error" id="nameError"></div>
+
+            <input type="text" id="surname" placeholder="Nazwisko">
+            <div class="error" id="surnameError"></div>
+
+            <input type="text" id="email" placeholder="Email">
+            <div class="error" id="emailError"></div>
+
+            <textarea id="message" placeholder="Wiadomość"></textarea>
+            <div class="error" id="messageError"></div>
+
+            <button type="submit">Wyślij</button>
+        </form>
+
+        <div id="result" class="success"></div>
     </main>
     <footer>
         <a href="https://yuriiyurov.github.io/zd3_motyw/" target="_blank" rel="noopener noreferrer">Mój GitHub</a>
         <br>
         <a href="https://www.youtube.com/shorts/DU-MTt1FLzE" target="_blank" rel="noopener noreferrer">Mój youtube</a>
     </footer>
+    <script>
+        document.getElementById("myForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            document.querySelectorAll(".error").forEach(el => el.textContent = "");
+            document.getElementById("result").textContent = "";
+
+            let isValid = true;
+
+            const name = document.getElementById("name").value.trim();
+            const surname = document.getElementById("surname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+
+            if (!name) {
+                document.getElementById("nameError").textContent = "Wpisz imie";
+                isValid = false;
+            } else if (/\d/.test(name)) {
+                document.getElementById("nameError").textContent = "Nie można wpisywać liczby!!";
+                isValid = false;
+            }
+
+            if (!surname) {
+                document.getElementById("surnameError").textContent = "Wpisz nazwisko";
+                isValid = false;
+            } else if (/\d/.test(surname)) {
+                document.getElementById("surnameError").textContent = "Nie można wpisywać liczby!!";
+                isValid = false;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!email) {
+                document.getElementById("emailError").textContent = "Wpisz email";
+                isValid = false;
+            } else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").textContent = "Wpisz prawidlowy email";
+                isValid = false;
+            }
+
+            if (!message) {
+                document.getElementById("messageError").textContent = "Wpisz wiadomość";
+                isValid = false;
+            }
+
+            if (isValid) {
+                document.getElementById("result").textContent = "Sukces";
+                document.getElementById("myForm").reset();
+            }
+        });
+    </script>
 </body>
 
 </html>
