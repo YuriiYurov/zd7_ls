@@ -1,94 +1,48 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang='pol'>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My first form</title>
-    <!-- <link rel="stylesheet" href="red.css"> -->
-    <link id="theme" rel="stylesheet" href="red.css">
-    <!-- <script src="script.js"> </script> -->
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
     <header>
-        <h1>Submit form</h1>
+        <h1 id="name"></h1>
     </header>
     <main>
-        <form id="myForm">
-            <input type="text" id="name" placeholder="Imie">
-            <div class="error" id="nameError"></div>
+        <div>
+            <img src="myphoto.jpg" alt="My cool photo">
+        </div>
+        <h2>O mnie:</h2>
+        <p>Urodziłem się na Ukrainie. Mieszkam i studjuję w Polsce</p>
+        <h2>Umiejętności</h2>
+        <ul id="skills"></ul>
 
-            <input type="text" id="surname" placeholder="Nazwisko">
-            <div class="error" id="surnameError"></div>
-
-            <input type="text" id="email" placeholder="Email">
-            <div class="error" id="emailError"></div>
-
-            <textarea id="message" placeholder="Wiadomość"></textarea>
-            <div class="error" id="messageError"></div>
-
-            <button type="submit">Wyślij</button>
-        </form>
-
-        <div id="result" class="success"></div>
+        <h2>Doświadczenie</h2>
+        <section>
+            <article>
+                <p>Wcieśniej studjowałem na Ukrainie. Umiem jezdzić samochodem. Od dziecka gram w piłkę nożną</p>
+            </article>
+            <article>
+                <p>Wcieśniej pracowałem z HTML i Java. Znam się troche w języku angielskim</p>
+            </article>
+        </section>
+        <h2>Edukacja</h2>
+        <p>Skończyłem Szkołę/liceum w Mikołajowie</p>
+        <h2>Projekty</h2>
+        <ul id="projects"></ul>
     </main>
     <footer>
-        <a href="https://yuriiyurov.github.io/zd3_motyw/" target="_blank" rel="noopener noreferrer">Mój GitHub</a>
+        <a href="https://github.com/YuriiYurov/zd1_cv.git" target="_blank" rel="noopener noreferrer">Mój GitHub</a>
         <br>
-        <a href="https://www.youtube.com/shorts/DU-MTt1FLzE" target="_blank" rel="noopener noreferrer">Mój youtube</a>
+        <a href="https://www.youtube.com/@%D0%AE%D1%80%D0%B0%D0%AE%D1%80%D0%BE%D0%B2%D0%9B%D0%90-22" target="_blank"
+            rel="noopener noreferrer">Mój youtube</a>
     </footer>
-    <script>
-        document.getElementById("myForm").addEventListener("submit", function (e) {
-            e.preventDefault();
-
-            document.querySelectorAll(".error").forEach(el => el.textContent = "");
-            document.getElementById("result").textContent = "";
-
-            let isValid = true;
-
-            const name = document.getElementById("name").value.trim();
-            const surname = document.getElementById("surname").value.trim();
-            const email = document.getElementById("email").value.trim();
-            const message = document.getElementById("message").value.trim();
-
-            if (!name) {
-                document.getElementById("nameError").textContent = "Wpisz imie";
-                isValid = false;
-            } else if (/\d/.test(name)) {
-                document.getElementById("nameError").textContent = "Nie można wpisywać liczby!!";
-                isValid = false;
-            }
-
-            if (!surname) {
-                document.getElementById("surnameError").textContent = "Wpisz nazwisko";
-                isValid = false;
-            } else if (/\d/.test(surname)) {
-                document.getElementById("surnameError").textContent = "Nie można wpisywać liczby!!";
-                isValid = false;
-            }
-
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!email) {
-                document.getElementById("emailError").textContent = "Wpisz email";
-                isValid = false;
-            } else if (!emailPattern.test(email)) {
-                document.getElementById("emailError").textContent = "Wpisz prawidlowy email";
-                isValid = false;
-            }
-
-            if (!message) {
-                document.getElementById("messageError").textContent = "Wpisz wiadomość";
-                isValid = false;
-            }
-
-            if (isValid) {
-                document.getElementById("result").textContent = "Sukces";
-                document.getElementById("myForm").reset();
-            }
-        });
-    </script>
+    <script src="script.js"></script>
 </body>
 
 </html>
