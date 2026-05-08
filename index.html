@@ -1,47 +1,24 @@
 <!DOCTYPE html>
-<html lang='pol'>
+<html lang="ru">
 
 <head>
-    <meta charset='utf-8'>
-    <meta name='viewport' content='width=device-width, initial-scale=1'>
-    <title>Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zadanie 7. Pamięć lokalna - </title>
     <link rel="stylesheet" href="style.css">
-
 </head>
 
 <body>
-    <header>
-        <h1 id="name"></h1>
-    </header>
-    <main>
-        <div>
-            <img src="myphoto.jpg" alt="My cool photo">
+    <div class="container">
+        <h2>Moje Zdania</h2>
+        <div class="input-group">
+            <input type="text" id="taskInput" placeholder="Dodaj nowe zdanie...">
+            <button onclick="addTask()">Dodaj</button>
         </div>
-        <h2>O mnie:</h2>
-        <p>Urodziłem się na Ukrainie. Mieszkam i studjuję w Polsce</p>
-        <h2>Umiejętności</h2>
-        <ul id="skills"></ul>
-
-        <h2>Doświadczenie</h2>
-        <section>
-            <article>
-                <p>Wcieśniej studjowałem na Ukrainie. Umiem jezdzić samochodem. Od dziecka gram w piłkę nożną</p>
-            </article>
-            <article>
-                <p>Wcieśniej pracowałem z HTML i Java. Znam się troche w języku angielskim</p>
-            </article>
-        </section>
-        <h2>Edukacja</h2>
-        <p>Skończyłem Szkołę/liceum w Mikołajowie</p>
-        <h2>Projekty</h2>
-        <ul id="projects"></ul>
-    </main>
-    <footer>
-        <a href="https://github.com/YuriiYurov/zd1_cv.git" target="_blank" rel="noopener noreferrer">Mój GitHub</a>
-        <br>
-        <a href="https://www.youtube.com/@%D0%AE%D1%80%D0%B0%D0%AE%D1%80%D0%BE%D0%B2%D0%9B%D0%90-22" target="_blank"
-            rel="noopener noreferrer">Mój youtube</a>
-    </footer>
+        <ul id="taskList">
+            <!-- Zadania będą tutaj -->
+        </ul>
+    </div>
     <script src="script.js"></script>
 </body>
 

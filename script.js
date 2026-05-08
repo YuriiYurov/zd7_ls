@@ -1,25 +1,54 @@
-fetch("data.json")
-    .then(res => res.json())
-    .then(data => {
+// Klucz dla localStorage
+const STORAGE_KEY = 'my_todo_list';
 
-        // name
-        document.getElementById("name").textContent = data.name;
+// 3. Odczyt danych po załadowaniu strony
+document.addEventListener('DOMContentLoaded', loadTasks);
 
-        // skills
-        const skillsList = document.getElementById("skills");
-        data.skills.forEach(skill => {
-            const li = document.createElement("li");
-            li.textContent = skill;
-            skillsList.appendChild(li);
-        });
+// Funkcja dodawania zadania
+function addTask() {
+    const input = document.getElementById('taskInput');
+    const taskText = input.value;
 
-        // projects
-        const projectsList = document.getElementById("projects");
-        data.projects.forEach(project => {
-            const li = document.createElement("li");
-            li.textContent = project.title + " — " + project.desc;
-            projectsList.appendChild(li);
-        });
+    if (taskText === '') return; // Prosta walidacja
 
-    })
-    .catch(err => console.log("download error:", err));
+    const tasks = getTasksFromStorage();
+    tasks.push(taskText);
+
+    // 2. Zapisywanie danych w localStorage
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+
+    input.value = '';
+    renderTasks();
+}
+
+// Pobieranie zadań z localStorage
+function getTasksFromStorage() {
+    const tasks = localStorage.getItem(STORAGE_KEY);
+    return tasks ? JSON.parse(tasks) : [];
+}
+
+// 4. Usuwanie elementu
+function deleteTask(index) {
+    const tasks = getTasksFromStorage();
+    tasks.splice(index, 1); // Usuwamy 1 element według indeksu
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    renderTasks();
+}
+
+// 5. Wyświetlanie (renderowanie) danych
+function renderTasks() {
+    const taskList = document.getElementById('taskList');
+    taskList.innerHTML = '';
+    const tasks = getTasksFromStorage();
+
+    tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${task} <button class="delete-btn" onclick="deleteTask(${index})">Usuń</button>`;
+        taskList.appendChild(li);
+    });
+}
+
+// Ładowanie zadań przy starcie
+function loadTasks() {
+    renderTasks();
+}
